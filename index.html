@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triagem suporte N1, Gerador de Chamados</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <h1>Triagem Rapida-Suporte N1</h1>
+      <p>Padronizacao de atendimento e diagnostico inicial para abertura/escalonamento de chamados.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Identificacao do Atendimento</h2>
+
+      <label for="solicitante">Nome do Usuario / Setor:</label>
+      <input type="text" id="solicitante" placeholder="Ex.: Maria Silva - Financeiro">
+
+      <label for="ativo">Hostname ou Patrimonio da Maquina:</label>
+      <input type="text" id="ativo" placeholder="Ex.: FIN-PC04 ou PAT-1029">
+
+      <label for="categoria">Categoria do Problema:</label>
+      <select id="categoria">
+        <option value="Rede / Sem Internet">Rede / Sem Internet (TCP/IP, DNS, Wi-Fi)</option>
+        <option value="Lentidao / Travamento">Lentidao / Travamento no Windows</option>
+        <option value="Impressora / Perifericos">Impressora / Perifericos</option>
+        <option value="Acesso / Microsoft 365">Acesso / E-mail / Microsoft 365</option>
+      </select>
+    </section>
+
+    <section class="card">
+      <h2>2. Checklist de Verificacao N1</h2>
+      <label class="check-item"><input type="checkbox" class="teste-check" value="Cabos de rede e energia conferidos fisicamente"> Cabos de rede e energia conferidos fisicamente</label>
+      <label class="check-item"><input type="checkbox" class="teste-check" value="Endereco IP e Gateway verificados (ipconfig)"> Endereco IP e Gateway verificados (`ipconfig`)</label>
+      <label class="check-item"><input type="checkbox" class="teste-check" value="Teste de conectividade e resolucao DNS executados (ping)"> Teste de conectividade e resolucao DNS executados (`ping`)</label>
+      <label class="check-item"><input type="checkbox" class="teste-check" value="Equipamento reiniciado e status validado com o usuario"> Equipamento reiniciado e status validado com o usuario</label>
+    </section>
+
+    <section class="card">
+      <h2>3. Observacoes e Status</h2>
+      <label for="observacoes">Sintoma relatado / Detalhes tecnicos:</label>
+      <textarea id="observacoes" rows="3" placeholder="Ex.: Maquina pegando IP APIPA (169.254.x.x), sem resposta do DHCP na porta de rede 12."></textarea>
+
+      <label for="desfecho">Desfecho do N1:</label>
+      <select id="desfecho">
+        <option value="Resolvido em primeiro nivel (N1)">Resolvido em primeiro nivel (N1)</option>
+        <option value="Escalonado para N2 / Infraestrutura">Escalonado para N2 / Infraestrutura</option>
+        <option value="Aguardando retorno do usuario / terceiros">Aguardando retorno do usuario / terceiros</option>
+      </select>
+
+      <button type="button" id="btn-gerar">Gerar Registro do Chamado</button>
+    </section>
+
+    <section class="card">
+      <h2>4. Texto Pronto para o Sistema de Chamados</h2>
+      <textarea id="resultado" rows="10" readonly placeholder="O resumo padronizado aparecera aqui..."></textarea>
+      <button type="button" id="btn-copiar" class="secundario">Copiar Texto</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
